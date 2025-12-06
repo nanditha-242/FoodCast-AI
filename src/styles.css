@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* custom */
+:root {
+  --brand: #06b6d4;
+}
+
+body {
+  @apply bg-base-100 transition-colors duration-300;
+}
+
+/* Global smooth transitions */
+* {
+  @apply transition-colors duration-300;
+}
+
+/* simple container for centering login card */
+.auth-bg {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #8b5cf6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.3), transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.3), transparent 50%);
+  animation: pulse 15s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo svg { 
+  width: 40px; 
+  height: 40px; 
+  @apply transition-transform duration-300;
+}
+
+.logo:hover svg {
+  @apply scale-110;
+}
